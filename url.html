@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Detector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .cyber-box {
+      background: linear-gradient(145deg, #111827, #1f2937);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 12px #38bdf855;
+    }
+    .cyber-btn {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #38bdf8aa;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cyber-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px #38bdf8;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white min-h-screen flex items-center justify-center px-4">
+
+  <div class="cyber-box shadow-2xl rounded-2xl p-8 max-w-xl w-full text-white">
+    <h1 class="text-3xl font-bold text-center text-pink-400 mb-6">Scam Detector</h1>
+    <input type="text" id="userInput" placeholder="Enter URL, email, or app name"
+           class="w-full px-4 py-3 border border-gray-600 rounded-lg mb-4 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+   
+    <button onclick="checkInput()" class="w-full cyber-btn py-3 text-center">Check for Scam</button>
+
+    <div class="mt-4 text-center">
+      <a href="index.html" class="inline-block bg-gray-800 hover:bg-gray-700 text-white px-6 py-2 rounded-full shadow transition duration-200">
+        ⬅️ Back
+      </a>
+    </div>
+
+    <div id="result" class="mt-6 text-center text-lg font-medium"></div>
+
+    <div class="mt-6 flex justify-between text-sm">
+      <a href="feedback.html" class="text-sky-400 hover:underline">Feedback / Report</a>
+      <a href="quiz.html" class="text-sky-400 hover:underline">Awareness Quiz</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

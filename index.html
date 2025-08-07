@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome - Scam Detector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 2s ease-out forwards;
+    }
+    .cyber-box {
+      background: linear-gradient(145deg, #111827, #1f2937);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 12px #38bdf855;
+    }
+    .cyber-btn {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #38bdf8aa;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cyber-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px #38bdf8;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center text-white px-4 bg-gradient-to-br from-gray-900 via-black to-gray-900">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm"></div>
+
+  <!-- Main Content Area -->
+  <div class="relative z-10 max-w-7xl w-full fade-in">
+
+    <!-- Heading -->
+    <h1 class="text-5xl md:text-6xl font-extrabold text-center text-sky-400 tracking-wide mb-4">
+      Welcome to <span class="text-pink-400">AntiScamDetector</span>
+    </h1>
+    <p class="text-center text-xl text-gray-300 mb-10 italic">Guard yourself in the digital age. Scan, Report, Learn.</p>
+
+    <!-- 3-Column Flex Layout -->
+    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+
+      <!-- Left: Icon Rotator -->
+      <div id="animationBox" class="flex-1 flex flex-col items-center opacity-0 transition-opacity duration-1000 delay-1000">
+        <div class="icon-container" id="iconContainer"></div>
+        <p id="iconMessage" class="mt-4 text-center text-gray-200 font-medium text-lg"></p>
+      </div>
+
+      <!-- Center: Options -->
+      <div class="text-center p-10 rounded-3xl cyber-box w-full max-w-md">
+        <h2 class="text-3xl font-semibold text-sky-300 mb-6">Cyber Options</h2>
+        <div class="flex flex-col gap-4">
+          <a href="url.html" class="cyber-btn py-3 transition text-center">🔍 Start Scam Check</a>
+          <a href="quiz.html" class="cyber-btn py-3 transition text-center">🧠 Take Awareness Quiz</a>
+          <a href="feedback.html" class="cyber-btn py-3 transition text-center">📢 Report a Scam</a>
+        </div>
+      </div>
+
+      <!-- Right: Instructions -->
+      <div id="instructionBox" class="flex-1 cyber-box p-6 rounded-2xl text-left text-sm leading-relaxed max-w-sm opacity-0 transition-opacity duration-1000 delay-1000">
+        <p class="text-sky-300 font-semibold mb-3 text-lg">💡 Cyber Tips:</p>
+        <ul class="list-disc ml-6 text-gray-200 space-y-2">
+          <li>Double-check URLs — scammers mimic trusted sites.</li>
+          <li>Never share OTPs, passwords, or banking info.</li>
+          <li>Look for HTTPS (🔒) before trusting a website.</li>
+          <li>Ignore too-good-to-be-true messages.</li>
+          <li>Use Scam Check for suspicious links.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script for icon rotation -->
+  <script>
+    const icons = [
+      { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>', text: "Stay secure with verified sites." },
+      { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9v2H2l4 4 4-4H7v-2a7 7 0 1 1 14 0v1h2v-1a9 9 0 0 0-9-9z"/></svg>', text: "Think before you click suspicious links." },
+      { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3"/></svg>', text: "Beware of online traps and fake giveaways." },
+      { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 7l-7 7-7-7"/></svg>', text: "Never download attachments from unknown sources." },
+      { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 12l2-2l3 3l6-6l7 7"/></svg>', text: "Look for HTTPS and security badges." }
+    ];
+
+    let currentIndex = 0;
+    const iconContainer = document.getElementById("iconContainer");
+    const iconMessage = document.getElementById("iconMessage");
+
+    function updateIcon() {
+      const current = icons[currentIndex];
+      iconContainer.innerHTML = current.svg;
+      iconMessage.textContent = current.text;
+      currentIndex = (currentIndex + 1) % icons.length;
+    }
+
+    setTimeout(() => {
+      document.getElementById("animationBox").classList.remove("opacity-0");
+      document.getElementById("instructionBox").classList.remove("opacity-0");
+      updateIcon();
+      setInterval(updateIcon, 4000);
+    }, 1500);
+  </script>
+
+</body>
+</html>

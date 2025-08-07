@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Awareness Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .cyber-box {
+      background: linear-gradient(145deg, #111827, #1f2937);
+      border: 1px solid #334155;
+      box-shadow: 0 0 8px #1e293b66;
+    }
+    .target-btn {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 10px 16px;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+    }
+    .target-btn:hover {
+      background: #334155;
+      color: #38bdf8;
+      transform: scale(1.03);
+    }
+    .target-btn.active {
+      background-color: #1e40af;
+      color: #f472b6;
+      border-color: #f472b6;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white min-h-screen px-4 py-10 flex items-center justify-center">
+
+  <div class="max-w-4xl w-full cyber-box p-8 rounded-2xl fade-in">
+    <h1 class="text-4xl font-bold text-center text-pink-400 mb-8">🔫 Shoot the Right Answer!</h1>
+
+    <!-- Entry Screen -->
+    <div id="entryScreen" class="space-y-6">
+      <input id="playerName" type="text" placeholder="Enter your name" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+      <button id="startQuiz" class="target-btn w-full py-3">🚀 Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizContent" class="hidden">
+      <h2 id="levelTitle" class="text-2xl text-sky-300 font-semibold text-center mb-4"></h2>
+      <div id="quizContainer" class="space-y-16"></div>
+      <button id="submitQuiz" class="target-btn w-full py-3 mt-6">🎯 Submit Level</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="hidden text-center">
+      <h2 class="text-2xl text-pink-400 font-bold mb-4">🏁 Final Scoreboard</h2>
+      <p id="finalScore" class="text-sky-300 text-xl mb-4"></p>
+      <div id="starRating" class="text-3xl mb-4"></div>
+      <p id="finalMessage" class="text-lg font-medium"></p>
+      <div class="mt-6">
+        <a href="quiz.html" class="target-btn">🔁 Retry</a>
+        <a href="index.html" class="ml-4 target-btn">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const levels = {
+      easy: [
+        { q: "Which symbol should secure websites have?", options: ["⚠️", "🔒", "❌"], answer: 1 },
+        { q: "What does phishing mean?", options: ["Fishing emails", "Fraudulent attempt to steal data", "Gaming term"], answer: 1 },
+        { q: "Is it safe to share OTP with customer support?", options: ["Yes", "No", "Sometimes"], answer: 1 },
+        { q: "Which is safer for login?", options: ["Same password everywhere", "Two-Factor Authentication", "No password"], answer: 1 },
+        { q: "Is a bank likely to ask for your PIN over the phone?", options: ["Yes", "No", "Sometimes"], answer: 1 }
+      ],
+      medium: [
+        { q: "What should you check before clicking a link in an email?", options: ["That it looks interesting", "That it has many emojis", "The sender and URL"], answer: 2 },
+        { q: "What should you do if you get a call asking for payment urgently?", options: ["Pay immediately", "Verify independently", "Ignore everything"], answer: 1 },
+        { q: "What is a common trait of scam messages?", options: ["They are polite", "They promise prizes or threats", "They come from friends"], answer: 1 },
+        { q: "How can scammers gain your trust?", options: ["Professional language", "Fake websites", "All of the above"], answer: 2 },
+        { q: "What should you do if you're unsure about a message?", options: ["Reply back", "Call the official support", "Click the link first"], answer: 1 }
+      ],
+      hard: [
+        { q: "Can a QR code be malicious?", options: ["No, they’re always safe", "Yes, it can contain harmful links", "Only on paper"], answer: 1 },
+        { q: "What should you do if a site looks identical to a trusted one but has a different URL?", options: ["Trust it", "Close it immediately", "Bookmark it"], answer: 1 },
+        { q: "Is it safe to post your travel plans on social media?", options: ["Yes, it's fun", "No, scammers might misuse it", "Only with hashtags"], answer: 1 },
+        { q: "What’s a sign of a fake job offer?", options: ["Unsolicited message promising high salary", "Professional language", "Company email address"], answer: 0 },
+        { q: "Should you install apps from unknown sources?", options: ["Yes", "No", "If recommended by friends"], answer: 1 }
+      ]
+    };
+
+    let currentLevelIndex = 0;
+    const levelOrder = ["easy", "medium", "hard"];
+    let playerName = "";
+    let totalScore = 0;
+
+    const entryScreen = document.getElementById("entryScreen");
+    const quizContent = document.getElementById("quizContent");
+    const resultScreen = document.getElementById("resultScreen");
+    const quizContainer = document.getElementById("quizContainer");
+    const levelTitle = document.getElementById("levelTitle");
+
+    document.getElementById("startQuiz").addEventListener("click", () => {
+      playerName = document.getElementById("playerName").value.trim();
+      if (!playerName) return alert("Please enter your name!");
+      entryScreen.classList.add("hidden");
+      quizContent.classList.remove("hidden");
+      loadLevel();
+    });
+
+    let answers = {};
+
+    function loadLevel() {
+      quizContainer.innerHTML = "";
+      levelTitle.innerText = `Level: ${levelOrder[currentLevelIndex].toUpperCase()}`;
+      const questions = levels[levelOrder[currentLevelIndex]];
+      answers = {};
+      questions.forEach((item, index) => {
+        const block = document.createElement('div');
+        block.innerHTML = `
+          <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+            <p class="text-lg font-semibold text-sky-300 mb-5">${index + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${item.options.map((opt, i) => `
+                <button type="button" class="target-btn" data-question="${index}" data-value="${i}">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        quizContainer.appendChild(block);
+      });
+    }
+
+    quizContainer.addEventListener('click', e => {
+      if (e.target.matches('button[data-question]')) {
+        const { question, value } = e.target.dataset;
+        answers[question] = parseInt(value);
+        const siblings = e.target.parentNode.querySelectorAll('button');
+        siblings.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+
+    document.getElementById("submitQuiz").addEventListener("click", () => {
+      const currentQuestions = levels[levelOrder[currentLevelIndex]];
+      let score = 0;
+      currentQuestions.forEach((q, i) => {
+        if (answers[i] === q.answer) score++;
+      });
+      totalScore += score;
+      currentLevelIndex++;
+
+      if (currentLevelIndex < levelOrder.length) {
+        loadLevel();
+      } else {
+        quizContent.classList.add("hidden");
+        resultScreen.classList.remove("hidden");
+        document.getElementById("finalScore").innerText = `${playerName}, your final score is ${totalScore}/15`;
+
+        const stars = '⭐'.repeat(Math.ceil(totalScore / 5));
+        document.getElementById("starRating").innerText = stars;
+
+        let message = "Keep learning and stay safe!";
+        if (totalScore === 15) message = "You're a Scam Shield Master! 💯";
+        else if (totalScore >= 12) message = "Excellent awareness! 🔐";
+        else if (totalScore >= 8) message = "Great effort! Stay alert!";
+        else message = "Keep practicing and watch out for scams!";
+
+        document.getElementById("finalMessage").innerText = message;
+      }
+    });
+  </script>
+
+</body>
+</html>
